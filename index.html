@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إقرأ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" dir="rtl" lang="ar" id="app">
+  <div class="deco" aria-hidden="true"><div class="aura tl"></div><div class="aura br"></div><div class="lines"><i class="cells a"></i><i class="cells b"></i><i class="cells c"></i></div></div>
+
+  <header class="top">
+    <div class="brand">اقرا</div>
+    <ol class="dots" id="dots" aria-label="خطوات الدرس">
+      <li>١ الكتاب</li><li>٢ الإعدادات</li><li>٣ المعاينة</li>
+    </ol>
+  </header>
+
+  <main class="views">
+    <!-- 0 welcome -->
+    <section class="step" data-s="0">
+      <div class="inner welcome">
+        <div class="txt">
+          <h1 class="logo" aria-label="إقرأ"><i></i></h1>
+          <p class="lead">ارفع الكتاب، وحرّك المؤشر الأصفر بالأسهم سطراً سطراً، ثم شارك التبويب في زوم أو جوجل ميت.</p>
+          <button class="btn glassbtn" id="start">بدء درس<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+        </div>
+        <div id="demo" class="demo" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 1 shelf -->
+    <section class="step" data-s="1">
+      <div class="inner center">
+        <div>
+          <h2>اختر كتاب الدرس</h2>
+          <p class="lead" style="margin:10px auto 0">ارفع نسختك بصيغة PDF. النسخ المصورة بالشكل المطبوع القديم تعمل جيداً.</p>
+        </div>
+        <div class="shelf">
+          <div class="books" id="books"></div>
+          <div class="plank glass"></div>
+        </div>
+        <p class="note" id="bookNote" aria-live="polite">الكتب على الرف نماذج للتجربة فقط. كتابك الحقيقي ترفعه أنت.</p>
+        <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+      </div>
+    </section>
+
+    <!-- 2 settings -->
+    <section class="step" data-s="2">
+      <div class="inner list">
+        <div class="head"><h2>إعدادات بسيطة</h2><p class="lead">يمكنك تغييرها في أي وقت.</p></div>
+        <div class="group glass"><div class="row"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><div><b>كاميرتي في الزاوية</b><p>تظهر كاميرا الشيخ فوق الكتاب، ويمكن إخفاؤها.</p></div>
+          <button class="switch" role="switch" aria-checked="true" data-opt="cam" aria-label="كاميرتي في الزاوية"></button></div>
+        <div class="row"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10h-8l-4 4v-4H5z"/><path d="M10 8.7a2 2 0 1 1 2.7 1.9c-.5.2-.7.6-.7 1.1"/><path d="M12 13.2h.01"/></svg></i><div><b>وضع الأسئلة</b><p>تُحفظ أسئلة الطلاب، وتصلك مجتمعة عندما تفتح بابها.</p></div>
+          <button class="switch" role="switch" aria-checked="true" data-opt="q" aria-label="وضع الأسئلة"></button></div>
+        <div class="row"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg></i><div><b>تذكّر الصفحة</b><p>يبدأ الدرس القادم من آخر صفحة وقفت عندها.</p></div>
+          <button class="switch" role="switch" aria-checked="true" data-opt="remember" aria-label="تذكّر الصفحة"></button></div></div>
+      </div>
+    </section>
+
+    <!-- 3 preview -->
+    <section class="step" data-s="3">
+      <div class="inner pv">
+        <div class="col">
+          <div id="prevHost"></div>
+          <div class="pad">
+            <button class="btn ghost sm" data-act="up">السطر ↑</button>
+            <button class="btn ghost sm" data-act="down">السطر ↓</button>
+            <button class="btn ghost sm" data-act="prev">الصفحة السابقة</button>
+            <button class="btn ghost sm" data-act="next">الصفحة التالية</button>
+            <span class="meta">صفحة <span data-meta="page"></span> من <span data-meta="total"></span> · <span data-meta="line"></span></span>
+          </div>
+          <p class="tip"><kbd>↑</kbd> <kbd>↓</kbd> أو <kbd>W</kbd> <kbd>S</kbd> ينقلان المؤشر سطراً، ومع <kbd>Shift</kbd> ثلاثة أسطر. <kbd>←</kbd> <kbd>→</kbd> أو <kbd>A</kbd> <kbd>D</kbd> ينقلان المؤشر إلى الصفحة التالية أو السابقة، وفي عرض الصفحتين إلى الصفحة المجاورة. وإذا وصل آخر الصفحة ثم ضغطت <kbd>↓</kbd> انتقل وحده.</p>
+        </div>
+        <aside class="panel glass">
+          <div id="viewBox" hidden><h3>طريقة العرض</h3>
+            <div class="seg" id="viewSeg"><button data-v="one">صفحة واحدة</button><button data-v="two">صفحتان</button></div>
+            <div class="seg" id="coverSeg" style="margin-top:8px" hidden><button data-c="1">الغلاف منفرد</button><button data-c="0">بدون غلاف</button></div>
+          </div>
+          <div><h3>مكان الكاميرا</h3>
+            <div class="seg" id="camSeg"><button data-cam="tr">يمين</button><button data-cam="tl">يسار</button><button data-cam="off">بدون</button></div></div>
+          <div><h3>حجم الكتاب</h3>
+            <div class="rng"><input type="range" id="zoom" min="70" max="130" step="5" value="100" aria-label="حجم الكتاب"><output id="zoomOut">١٠٠٪</output></div></div>
+          <div><h3>الخلفية</h3>
+            <div class="sw" id="bgSw">
+              <button data-bg="paper" style="background:#EDEAE3" aria-label="ورقي"></button>
+              <button data-bg="sage" style="background:#CCD9D0" aria-label="أخضر هادئ"></button>
+              <button data-bg="sand" style="background:#E7D8BA" aria-label="رملي"></button>
+              <button data-bg="dark" style="background:#1C1D1F" aria-label="داكن"></button>
+              <button data-bg="zakhrafa" aria-label="زخرفة إسلامية"></button>
+              <button data-bg="photo" aria-label="نقش الصورة"></button>
+            </div></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot hide" id="foot">
+    <button class="btn ghost" id="back">رجوع</button>
+    <button class="btn" id="next">التالي</button>
+  </footer>
+</div>
+
+<!-- 4 live -->
+<div class="live" id="live" inert dir="rtl" lang="ar">
+  <div class="host" id="liveHost"></div>
+  <div class="hint glass" id="hint" role="status">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> السطر</span>
+    <span><kbd>←</kbd> <kbd>→</kbd> الصفحة</span>
+    <span><kbd>Q</kbd> <span id="qPill"></span></span>
+    <span class="sp">صفحة <span data-meta="page"></span> من <span data-meta="total"></span> · <span data-meta="line"></span></span>
+    <span class="sp">في زوم: مشاركة الشاشة ← علامة تبويب Chrome</span>
+    <button class="btn sm" id="end">إنهاء الدرس</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
