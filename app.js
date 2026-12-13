@@ -262,11 +262,30 @@
     else if(k==='ArrowLeft'||k==='a') a='next';
     else if(k==='ArrowRight'||k==='d') a='prev';
     else if(k==='q'||k==='ض'){ if(S.q){ S.qOpen=!S.qOpen; updateMeta(); showHint(); e.preventDefault(); } return; }
+    else if((k==='g'||k==='ج')&&S.live){ openGoto(); e.preventDefault(); return; }
     else if(k==='Escape'&&S.live){ exitLive(); return; }
     if(!a) return;
     if(t&&t.tagName==='INPUT') t.blur();
     e.preventDefault(); act(a,e.shiftKey); if(S.live) showHint();
   });
+
+  /* ---------- go to page ---------- */
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function parsePage(v){ return parseInt(String(v).replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/\D/g,''),10); }
+  function totalPages(){ return S.book?(S.book.type==='pdf'?S.book.doc.numPages:3):1; }
+  function goPage(v){
+    if(!S.book) return;
+    var n=parsePage(v); if(!n) return;
+    n=Math.min(Math.max(n,1),totalPages());
+    var u=isHalfBook()?(n-1)*2+1:n;
+    chain=chain.then(async function(){ S.unit=u; S.lines=await linesFor(u); S.li=0; updateMeta(); renderAll(); }).catch(function(){});
+  }
+  function openGoto(){ var f=$('#gotoL'); f.hidden=false; var i=$('#gotoLI'); i.value=''; i.focus(); }
+  function closeGoto(){ $('#gotoL').hidden=true; if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); }
+  $('#gotoF').onsubmit=function(e){ e.preventDefault(); goPage($('#gotoI').value); $('#gotoI').select(); };
+  $('#gotoL').onsubmit=function(e){ e.preventDefault(); goPage($('#gotoLI').value); closeGoto(); };
+  $('#gotoLI').onkeydown=function(e){ if(e.key==='Escape'){ e.stopPropagation(); closeGoto(); } };
+  $('#gotoI').onkeydown=function(e){ if(e.key==='Escape') e.target.blur(); };
 
   function updateMeta(){
     var lbl='—', tot=S.total, line='—';
@@ -284,6 +303,7 @@
     $$('[data-meta=page]').forEach(function(e){e.textContent=lbl});
     $$('[data-meta=total]').forEach(function(e){e.textContent=nf(tot)});
     $$('[data-meta=line]').forEach(function(e){e.textContent=line});
+    $('#gotoI').placeholder=nf(1)+'–'+nf(totalPages());
     $('#qPill').textContent='الأسئلة: '+(S.q?(S.qOpen?'مفتوحة':'مغلقة'):'متوقفة');
   }
 
@@ -295,7 +315,7 @@
     mountStage($('#liveHost'),false); updateMeta(); showHint();
   }
   function exitLive(){
-    S.live=false; var l=$('#live'); l.classList.remove('on'); l.inert=true; $('#liveHost').textContent=''; clearTimeout(hintT); $('#hint').classList.remove('show');
+    S.live=false; $('#gotoL').hidden=true; var l=$('#live'); l.classList.remove('on'); l.inert=true; $('#liveHost').textContent=''; clearTimeout(hintT); $('#hint').classList.remove('show');
   }
   $('#end').onclick=exitLive;
   $('#live').addEventListener('mousemove',showHint);

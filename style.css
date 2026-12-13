@@ -284,6 +284,12 @@ kbd{font-family:inherit;font-size:.8em;padding:.1rem .5rem;border-radius:6px;bor
   opacity:0;transition:opacity .4s,transform .4s;font-size:.9rem;color:var(--ink);pointer-events:none}
 .hint.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .hint,.hint.show{display:none}
+.goto{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem}
+.goto input{width:4.6rem;height:34px;border-radius:10px;border:1px solid var(--glass-b);background:var(--glass);color:var(--ink);
+  font:inherit;font-size:1rem;text-align:center;padding:0 8px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.goto input:focus{outline:2px solid var(--yellow);outline-offset:2px}
+.livegoto{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:3;padding:10px 14px;color:var(--ink)}
+.livegoto[hidden]{display:none}
 .hint .sp{color:var(--muted)}
 
 @media (max-width:860px){

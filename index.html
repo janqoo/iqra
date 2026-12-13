@@ -72,6 +72,7 @@
             <button class="btn ghost sm" data-act="down">السطر ↓</button>
             <button class="btn ghost sm" data-act="prev">الصفحة السابقة</button>
             <button class="btn ghost sm" data-act="next">الصفحة التالية</button>
+            <form class="goto" id="gotoF" autocomplete="off"><label for="gotoI">اذهب إلى صفحة</label><input id="gotoI" type="text" inputmode="numeric" aria-label="رقم الصفحة"><button class="btn ghost sm" type="submit">اذهب</button></form>
             <span class="meta">صفحة <span data-meta="page"></span> من <span data-meta="total"></span> · <span data-meta="line"></span></span>
           </div>
           <p class="tip"><kbd>↑</kbd> <kbd>↓</kbd> أو <kbd>W</kbd> <kbd>S</kbd> ينقلان المؤشر سطراً، ومع <kbd>Shift</kbd> ثلاثة أسطر. <kbd>←</kbd> <kbd>→</kbd> أو <kbd>A</kbd> <kbd>D</kbd> ينقلان المؤشر إلى الصفحة التالية أو السابقة، وفي عرض الصفحتين إلى الصفحة المجاورة. وإذا وصل آخر الصفحة ثم ضغطت <kbd>↓</kbd> انتقل وحده.</p>
@@ -107,6 +108,7 @@
 
 <!-- 4 live -->
 <div class="live" id="live" inert dir="rtl" lang="ar">
+  <form class="goto livegoto glass" id="gotoL" hidden autocomplete="off"><label for="gotoLI">اذهب إلى صفحة</label><input id="gotoLI" type="text" inputmode="numeric" aria-label="رقم الصفحة"><button class="btn sm" type="submit">اذهب</button></form>
   <div class="host" id="liveHost"></div>
   <div class="hint glass" id="hint" role="status">
     <span><kbd>↑</kbd> <kbd>↓</kbd> السطر</span>
