@@ -14,7 +14,7 @@
   <div class="deco" aria-hidden="true"><div class="aura tl"></div><div class="aura br"></div><div class="lines"><i class="cells a"></i><i class="cells b"></i><i class="cells c"></i></div></div>
 
   <header class="top">
-    <div class="brand">اقرا</div>
+    <div class="brandrow"><div class="brand">اقرا</div><button class="khbtn" id="khOpen" type="button">الخطبة <small>قريبًا</small></button></div>
     <ol class="dots" id="dots" aria-label="خطوات الدرس">
       <li>١ الكتاب</li><li>٢ الإعدادات</li><li>٣ المعاينة</li>
     </ol>
@@ -104,6 +104,83 @@
     <button class="btn ghost" id="back">رجوع</button>
     <button class="btn" id="next">التالي</button>
   </footer>
+</div>
+
+<div class="kh" id="kh" inert dir="rtl" lang="ar" role="dialog" aria-label="خطبتي">
+  <div class="wrap">
+    <div class="bar"><b>اقرا</b><button class="btn ghost sm" id="khClose">رجوع</button></div>
+    <header class="hero">
+      <span class="tag">قريبًا</span>
+      <h2 class="big">الخطبة بلغتك، جاهزة بعد الصلاة</h2>
+      <p class="lead">جزء جديد بجانب إقرأ يصل فيه المصلي غير الناطق بالعربية إلى خطبة مسجده مترجمة، بآياتها وأدلتها.</p>
+    </header>
+
+    <section class="sec" aria-labelledby="khP">
+      <span class="eyebrow">المشكلة</span>
+      <h3 id="khP">يصلي كل جمعة ولا يعرف ما قيل</h3>
+      <div class="prob">
+        <div class="card glass"><small>ما يسمعه</small><div class="ar">إِنَّ الْحَمْدَ لِلَّهِ نَحْمَدُهُ وَنَسْتَعِينُهُ وَنَسْتَغْفِرُهُ</div></div>
+        <div class="card glass"><small>ما يفهمه</small><div class="q">؟ ؟ ؟</div><p class="lead" style="font-size:1rem">يحضر الخطبة بوقار، وينصرف دون أن يعرف الموعظة التي سمعها.</p></div>
+      </div>
+      <p class="lead" style="max-width:44rem">في الدوحة وبقية الخليج يصلي كل جمعة أعداد كبيرة من الجاليات الآسيوية، من أصحاب الأردية والبنغالية والهندية والمليالمية وغيرها. كثير منهم لا يتقن العربية.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="khS">
+      <span class="eyebrow">الحل</span>
+      <h3 id="khS">اختر مسجدك، واقرأ خطبته بلغتك</h3>
+      <div class="demo2" id="demo2">
+        <div class="steps2" id="steps2">
+          <button type="button" data-i="0"><span class="n">1</span><span><b>السماح بالموقع</b><span class="d">يقترح التطبيق أقرب المساجد. ويمكنه الاختيار يدويًا بدلًا منه.</span></span><span class="pg2"><i></i></span></button>
+          <button type="button" data-i="1"><span class="n">2</span><span><b>اختيار المسجد</b><span class="d">قد تتفاوت الخطب بين المساجد، فيختار المصلي المسجد الذي صلى فيه.</span></span><span class="pg2"><i></i></span></button>
+          <button type="button" data-i="2"><span class="n">3</span><span><b>الخطبة بعد الصلاة</b><span class="d">ترجمة كاملة بلغته، مع الآيات والأدلة، ويبدّل اللغة بضغطة.</span></span><span class="pg2"><i></i></span></button>
+          <button type="button" data-i="3"><span class="n">4</span><span><b>اسمعها في الطريق</b><span class="d">مختصر صوتي قصير يسمعه وهو راجع في السيارة.</span></span><span class="pg2"><i></i></span></button>
+        </div>
+        <div class="phone"><div class="scr">
+          <div class="ps" data-i="0">
+            <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+            <h4 style="text-align:center">مسجدك القريب</h4>
+            <p style="text-align:center">نستعمل موقعك لاقتراح المساجد القريبة منك فقط.</p>
+            <div style="flex:1"></div>
+            <button class="pbtn" type="button" tabindex="-1">السماح بالموقع</button>
+            <div class="plink">اختر المسجد يدويًا</div>
+          </div>
+          <div class="ps" data-i="1">
+            <h4>الدوحة</h4><div class="map" aria-hidden="true"></div>
+            <div class="mos"><div class="sel"><span>جامع المثال الأول</span><small>350 م</small></div><div><span>جامع المثال الثاني</span><small>900 م</small></div><div><span>جامع المثال الثالث</span><small>1.4 كم</small></div></div>
+            <p class="kt">أسماء توضيحية</p>
+          </div>
+          <div class="ps" data-i="2">
+            <div class="kt">خطبة الجمعة · جامع المثال الأول</div>
+            <h4 id="khT">ایمانی بھائی چارہ</h4>
+            <div class="chips" id="khChips"><button data-l="ur" aria-pressed="true">اردو</button><button data-l="bn" aria-pressed="false">বাংলা</button><button data-l="hi" aria-pressed="false">हिन्दी</button><button data-l="en" aria-pressed="false">English</button></div>
+            <div class="vcard"><div class="a">إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ</div><div class="body2" id="khV"></div><small>سورة الحجرات، الآية 10</small></div>
+            <div class="body2" id="khB"></div>
+            <p class="kt">نص توضيحي</p>
+          </div>
+          <div class="ps" data-i="3">
+            <div class="kt">في الطريق إلى البيت</div>
+            <h4>مختصر الخطبة</h4><p>3 دقائق · بلغتك</p>
+            <div class="audio"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <button class="play" type="button" tabindex="-1" aria-label="تشغيل"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
+            <p class="kt">مثال توضيحي، بلا صوت فعلي</p>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="khT2">
+      <span class="eyebrow">الفكرة</span>
+      <h3 id="khT2">ترجمة معتمدة، وليست آلية</h3>
+      <div class="trust">
+        <div class="card glass"><b>نص من الوزارة</b><p>الترجمات يعدّها مترجمون معتمدون، ولا يستعمل المشروع الذكاء الاصطناعي في الشرح الديني.</p></div>
+        <div class="card glass"><b>الموقع للاختيار فقط</b><p>يُستعمل الموقع لاقتراح المسجد، وبديله اختيار يدوي بلا إذن.</p></div>
+        <div class="card glass"><b>متصل بإقرأ</b><p>يعمل داخل الموقع نفسه، ويمكن أن يصير تطبيقًا لاحقًا.</p></div>
+      </div>
+      <div class="ask glass"><b>ما نحتاجه من وزارة الأوقاف والشؤون الإسلامية</b>
+        <ul><li>نص الخطبة الأسبوعية قبل الجمعة، وبيان إن كانت موحدة بين المساجد.</li><li>الترجمات المعتمدة للغات التي نبدأ بها.</li><li>قائمة المساجد وأماكنها.</li></ul></div>
+      <p class="disc">هذا نموذج توضيحي. الأسماء والنصوص أمثلة، وأي ترجمة فعلية تمر على مترجم معتمد قبل نشرها.</p>
+    </section>
+  </div>
 </div>
 
 <!-- 4 live -->

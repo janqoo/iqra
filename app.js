@@ -336,5 +336,31 @@
     document.documentElement.style.setProperty('--pat','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
   })();
 
+  /* ---------- الخطبة (قريبًا) ---------- */
+  var KH={ur:{t:'ایمانی بھائی چارہ',v:'مومن تو آپس میں بھائی بھائی ہیں۔',b:'اللہ تعالیٰ نے مومنوں کے درمیان بھائی چارے کا رشتہ قائم کیا ہے۔ ہمیں چاہیے کہ ایک دوسرے کا خیال رکھیں۔',d:'rtl'},
+    bn:{t:'ঈমানি ভ্রাতৃত্ব',v:'মুমিনরা তো পরস্পর ভাই।',b:'আল্লাহ মুমিনদের মধ্যে ভ্রাতৃত্বের বন্ধন গড়ে দিয়েছেন। আমাদের উচিত একে অপরের খেয়াল রাখা।',d:'ltr'},
+    hi:{t:'ईमानी भाईचारा',v:'मोमिन तो आपस में भाई-भाई हैं।',b:'अल्लाह ने ईमान वालों के बीच भाईचारे का रिश्ता बनाया है। हमें एक-दूसरे का ख़याल रखना चाहिए।',d:'ltr'},
+    en:{t:'Brotherhood in faith',v:'The believers are but brothers.',b:'Allah has joined the believers in a bond of brotherhood. We should look after one another.',d:'ltr'}};
+  function khLang(l){
+    var k=KH[l]; $('#khT').textContent=k.t; $('#khT').dir=k.d;
+    [$('#khV'),$('#khB')].forEach(function(e,i){ e.textContent=i?k.b:k.v; e.dir=k.d; });
+    $$('#khChips button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false'); });
+  }
+  $$('#khChips button').forEach(function(b){ b.onclick=function(){ khLang(b.dataset.l); }; });
+  khLang('ur');
+  var khI=0, khT=null, khPaused=false, DUR=6000, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function khShow(i){
+    khI=(i+4)%4;
+    $$('#kh .ps').forEach(function(e,j){ e.classList.toggle('cur',j===khI); });
+    $$('#steps2 button').forEach(function(e,j){ e.classList.toggle('cur',j===khI); var b=$('i',e); if(b){ b.style.animation='none'; void b.offsetWidth; b.style.animation=''; } });
+    clearTimeout(khT); if(!khPaused&&!reduce) khT=setTimeout(function(){ khShow(khI+1); },DUR);
+  }
+  $$('#steps2 button').forEach(function(b){ b.onclick=function(){ khPaused=true; $('#demo2').classList.add('paused'); khShow(+b.dataset.i); }; });
+  function openKh(){ khPaused=false; $('#demo2').classList.remove('paused'); $('#kh').inert=false; $('#kh').classList.add('on'); $('#app').inert=true; $('#kh').scrollTop=0; khShow(0); }
+  function closeKh(){ $('#kh').classList.remove('on'); $('#kh').inert=true; $('#app').inert=false; clearTimeout(khT); }
+  $('#khOpen').onclick=openKh; $('#khClose').onclick=closeKh;
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&$('#kh').classList.contains('on')) closeKh(); });
+  document.documentElement.style.setProperty('--dur',(DUR/1000)+'s');
+
   buildShelf(); go(0);
 })();
